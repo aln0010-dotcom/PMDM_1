@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "titulo": "Zelda: Breath of the Wild",
+    "plataforma": "Nintendo Switch",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg/500px-Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg"
+  },
+  {
+    "id": 2,
+    "titulo": "FIFA 23",
+    "plataforma": "PlayStation 5",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Black_and_white_Playstation_5_base_edition_with_controller.png/500px-Black_and_white_Playstation_5_base_edition_with_controller.png"
+  },
+  {
+    "id": 3,
+    "titulo": "Minecraft",
+    "plataforma": "PC",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/QWERTY_keyboard.jpg/500px-QWERTY_keyboard.jpg"
+  },
+  {
+    "id": 4,
+    "titulo": "Halo Infinite",
+    "plataforma": "Xbox Series X",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Microsoft-Xbox-One-S-Console-wController-L.jpg/500px-Microsoft-Xbox-One-S-Console-wController-L.jpg"
+  },
+  {
+    "id": 5,
+    "titulo": "Super Mario Odyssey",
+    "plataforma": "Nintendo Switch",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/500px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
+  },
+  {
+    "id": 6,
+    "titulo": "EA Sports FC 24",
+    "plataforma": "PlayStation 5",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/DualShock_4.jpg/500px-DualShock_4.jpg"
+  },
+  {
+    "id": 7,
+    "titulo": "Terraria",
+    "plataforma": "PC",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Gamers_Mouse.jpg/500px-Gamers_Mouse.jpg"
+  },
+  {
+    "id": 8,
+    "titulo": "Call of Duty",
+    "plataforma": "Xbox Series X",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Microsoft-Xbox-One-controller.jpg/500px-Microsoft-Xbox-One-controller.jpg"
+  }
+]
