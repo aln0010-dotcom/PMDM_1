@@ -53,8 +53,10 @@ public class AdaptadorVideojuegos
         holder.tvSubtitulo.setText(videojuego.getPlataforma());
 
         // La imagen llega por URL: Glide la descarga y la pone en el ImageView
-        Glide.with(holder.itemView)
+        Glide.with(holder.itemView.getContext())
                 .load(videojuego.getImagen())
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image)
                 .into(holder.ivImagen);
 
         // Al tocar la fila, un Toast con su título
