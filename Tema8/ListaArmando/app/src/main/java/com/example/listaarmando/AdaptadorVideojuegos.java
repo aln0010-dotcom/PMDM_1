@@ -10,6 +10,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.ArrayList;
 
 public class AdaptadorVideojuegos
@@ -22,7 +24,7 @@ public class AdaptadorVideojuegos
         this.videojuegos = videojuegos;
     }
 
-    // El ViewHolder guarda las vistas de UNA fila
+    // El ViewHolder guarda las vistas de uan fila
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivImagen;
         TextView tvTitulo;
@@ -49,7 +51,11 @@ public class AdaptadorVideojuegos
         Videojuego videojuego = videojuegos.get(position);
         holder.tvTitulo.setText(videojuego.getTitulo());
         holder.tvSubtitulo.setText(videojuego.getPlataforma());
-        holder.ivImagen.setImageResource(videojuego.getImagen());
+
+        // La imagen llega por URL: Glide la descarga y la pone en el ImageView
+        Glide.with(holder.itemView)
+                .load(videojuego.getImagen())
+                .into(holder.ivImagen);
 
         // Al tocar la fila, un Toast con su título
         holder.itemView.setOnClickListener(v ->
