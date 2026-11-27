@@ -1,6 +1,8 @@
 package com.example.listaarmando;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,6 +13,15 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
@@ -26,16 +37,21 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // 1. Los 8 juegos
+        // 1. Los juegos se leen de res/raw/datos.json
         ArrayList<Videojuego> videojuegos = new ArrayList<>();
-        videojuegos.add(new Videojuego("Zelda: Breath of the Wild", "Nintendo Switch", R.drawable.baseline_sports_esports_24));
-        videojuegos.add(new Videojuego("FIFA 23", "PlayStation 5", R.drawable.baseline_sports_soccer_24));
-        videojuegos.add(new Videojuego("Minecraft", "PC", R.drawable.baseline_extension_24));
-        videojuegos.add(new Videojuego("Halo Infinite", "Xbox Series X", R.drawable.baseline_military_tech_24));
-        videojuegos.add(new Videojuego("Super Mario Odyssey", "Nintendo Switch", R.drawable.baseline_sports_esports_24));
-        videojuegos.add(new Videojuego("EA Sports FC 24", "PlayStation 5", R.drawable.baseline_sports_soccer_24));
-        videojuegos.add(new Videojuego("Terraria", "PC", R.drawable.baseline_extension_24));
-        videojuegos.add(new Videojuego("Call of Duty", "Xbox Series X", R.drawable.baseline_military_tech_24));
+        try {
+            JSONArray array = new JSONArray(leerRaw(R.raw.datos));
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject objeto = array.getJSONObject(i);
+                videojuegos.add(new Videojuego(
+                        objeto.getString("titulo"),
+                        objeto.getString("plataforma"),
+                        objeto.getString("imagen")));
+            }
+        } catch (IOException | JSONException e) {
+            Log.e("MainActivity", "Error al leer datos.json", e);
+            Toast.makeText(this, "No se han podido cargar los datos", Toast.LENGTH_LONG).show();
+        }
 
         // 2. La lista: cómo se colocan las filas y quién las pinta
         RecyclerView rvLista = findViewById(R.id.rvLista);
@@ -43,5 +59,19 @@ public class MainActivity extends AppCompatActivity {
         rvLista.addItemDecoration(
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         rvLista.setAdapter(new AdaptadorVideojuegos(videojuegos));
+    }
+
+    // Lee un archivo de res/raw y lo devuelve como texto
+    private String leerRaw(int idRecurso) throws IOException {
+        try (InputStream entrada = getResources().openRawResource(idRecurso);
+             BufferedReader lector = new BufferedReader(
+                     new InputStreamReader(entrada, StandardCharsets.UTF_8))) {
+            StringBuilder texto = new StringBuilder();
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                texto.append(linea).append('\n');
+            }
+            return texto.toString();
+        }
     }
 }
