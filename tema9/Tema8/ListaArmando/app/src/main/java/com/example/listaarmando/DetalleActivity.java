@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
+import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.bumptech.glide.Glide;
@@ -64,11 +65,24 @@ public class DetalleActivity extends AppCompatActivity {
                 respuesta -> mostrarDetalle(respuesta),
                 error -> {
                     Log.e(TAG, "Error al pedir " + url, error);
-                    tvMensaje.setText(R.string.error_conexion);
+                    tvMensaje.setText(mensajeDeError(error));
                     tvMensaje.setVisibility(View.VISIBLE);
                 });
 
         cola.add(peticion);
+    }
+
+    // Traduce el código HTTP de la respuesta a un mensaje para el usuario
+    private String mensajeDeError(VolleyError error) {
+        if (error.networkResponse == null) {
+            // Sin respuesta: Apache parado, sin red...
+            return getString(R.string.error_conexion);
+        }
+        int codigo = error.networkResponse.statusCode; // el que puso PHP con http_response_code(...)
+        if (codigo == 404) {
+            return getString(R.string.error_404);
+        }
+        return getString(R.string.error_conexion);
     }
 
     private void mostrarDetalle(JSONObject objeto) {

@@ -5,4 +5,5 @@
     <string name="error_conexion">No se ha podido conectar con el servidor</string>
     <string name="error_json">Los datos recibidos no son correctos</string>
     <string name="titulo_detalle">Detalle</string>
+    <string name="error_404">Este videojuego ya no está en el servidor</string>
 </resources>
