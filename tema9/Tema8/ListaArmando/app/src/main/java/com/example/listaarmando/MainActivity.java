@@ -2,6 +2,7 @@ package com.example.listaarmando;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +14,7 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -28,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView rvLista;
     private ArrayList<Videojuego> videojuegos;
     private AdaptadorVideojuegos adaptador;
+    private CircularProgressIndicator piCargando;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
         adaptador = new AdaptadorVideojuegos(videojuegos);
         rvLista.setAdapter(adaptador);
 
+        piCargando = findViewById(R.id.piCargando);
+
         cola = Volley.newRequestQueue(this);
         cargarVideojuegos();
     }
@@ -51,16 +56,17 @@ public class MainActivity extends AppCompatActivity {
         JsonArrayRequest peticion = new JsonArrayRequest(
                 Request.Method.GET, URL_LISTAR, null,
                 respuesta -> {
-                    // Ha llegado el JSON: Volley ya lo ha convertido en un JSONArray
+                    piCargando.setVisibility(View.GONE);
                     rellenarLista(respuesta);
                 },
                 error -> {
-                    // Sin servidor, sin red o con un código de error
+                    piCargando.setVisibility(View.GONE); // también si falla
                     Log.e(TAG, "Error al pedir " + URL_LISTAR, error);
                     Toast.makeText(this, R.string.error_conexion, Toast.LENGTH_LONG).show();
                 });
 
-        cola.add(peticion); // sale ahora; la respuesta llega después
+        piCargando.setVisibility(View.VISIBLE); // justo antes de cola.add
+        cola.add(peticion);
     }
 
     private void rellenarLista(JSONArray array) {
