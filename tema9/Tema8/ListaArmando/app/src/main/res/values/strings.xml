@@ -2,4 +2,6 @@
     <string name="app_name">ListaArmando</string>
     <string name="imagen_elemento">Imagen del elemento</string>
     <string name="cabecera">Los videojuegos de Armando</string>
+    <string name="error_conexion">No se ha podido conectar con el servidor</string>
+    <string name="error_json">Los datos recibidos no son correctos</string>
 </resources>
