@@ -1,11 +1,11 @@
 package com.example.listaarmando;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -24,7 +24,7 @@ public class AdaptadorVideojuegos
         this.videojuegos = videojuegos;
     }
 
-    // El ViewHolder guarda las vistas de uan fila
+    // El ViewHolder guarda las vistas de una fila
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivImagen;
         TextView tvTitulo;
@@ -59,11 +59,12 @@ public class AdaptadorVideojuegos
                 .error(android.R.drawable.ic_menu_report_image)
                 .into(holder.ivImagen);
 
-        // Al tocar la fila, un Toast con su título
-        holder.itemView.setOnClickListener(v ->
-                Toast.makeText(v.getContext(),
-                        videojuego.getTitulo(),
-                        Toast.LENGTH_SHORT).show());
+        // Al tocar la fila, abre la pantalla de detalle pasando el ID del videojuego
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_ID, videojuego.getId());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
